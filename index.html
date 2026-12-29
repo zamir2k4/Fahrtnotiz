@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fahrtnotiz">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -18,7 +18,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 input,select,textarea{-webkit-user-select:text;user-select:text}
 :root{color-scheme:dark;--ac:#EC0016;--ac2:#ff4655;--tx:#fff;--mu:rgba(255,255,255,.62);--bd:rgba(255,255,255,.15);--card:rgba(255,255,255,.08);--in:rgba(255,255,255,.1);--bg:#000;--sab:env(safe-area-inset-bottom,0px)}
-html{background-color:#000;background-image:radial-gradient(120% 55% at 100% 100%,rgba(209,0,26,.5),transparent 70%),linear-gradient(180deg,#000 0%,#000 24%,#3a0007 52%,#7d0010 78%,#b0001a 100%);background-repeat:no-repeat;background-size:100% 125%}
+html{background-color:#a3001a;background-image:linear-gradient(180deg,#000 0%,#000 24%,#3a0007 52%,#7d0010 78%,#a3001a 100%);background-repeat:no-repeat;background-size:100% 100%}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y}
 body{color:var(--tx);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 #app{position:fixed;inset:0;bottom:calc(0px - var(--fix,0px));max-width:560px;margin:0 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:calc(env(safe-area-inset-top,0px) + 6px) 16px calc(130px + var(--sab))}
@@ -266,7 +266,6 @@ var sx=0,sy=0;document.addEventListener("touchstart",function(e){var t=e.touches
 document.addEventListener("touchend",function(e){var t=e.changedTouches[0];if(view!=="list"&&sx<30&&t.clientX-sx>80&&Math.abs(t.clientY-sy)<60)back()},{passive:true});
 function standalone(){return matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches||navigator.standalone===true}
 var defP=null;
-(function(){var r=document.documentElement,f=function(){var gap=screen.height-innerHeight;r.style.setProperty("--fix","0px");if(standalone()&&innerHeight>innerWidth&&gap>8)r.style.setProperty("--sab","0px");else r.style.removeProperty("--sab")};f();["resize","orientationchange","pageshow"].forEach(function(n){addEventListener(n,function(){setTimeout(f,60)})})})();
 function gate(){var g=$("gate");if(!PWA_ONLY||standalone()){g.classList.add("hide");return}
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 g.classList.remove("hide");
